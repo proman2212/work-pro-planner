@@ -1,0 +1,9 @@
+<Page
+    x:Class="WorkProPlanner.App.Views.PlaceholderPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Spacing="8">
+        <TextBlock x:Name="Heading" Style="{StaticResource TitleTextBlockStyle}" />
+        <TextBlock Text="Coming soon." Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+    </StackPanel>
+</Page>

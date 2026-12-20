@@ -1,0 +1,26 @@
+<Window
+    x:Class="WorkProPlanner.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Work Pro Planner">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <NavigationView x:Name="Nav"
+                    IsBackButtonVisible="Collapsed"
+                    PaneDisplayMode="Left"
+                    SelectionChanged="Nav_SelectionChanged">
+        <NavigationView.MenuItems>
+            <NavigationViewItem Content="Today" Tag="Daily" Icon="Calendar" />
+            <NavigationViewItem Content="Week" Tag="Weekly" Icon="CalendarWeek" />
+            <NavigationViewItem Content="Month" Tag="Monthly" Icon="CalendarDay" />
+            <NavigationViewItemSeparator />
+            <NavigationViewItem Content="Recurring tasks" Tag="Recurring" Icon="RepeatAll" />
+            <NavigationViewItem Content="1:1s" Tag="OneOnOnes" Icon="People" />
+            <NavigationViewItem Content="Checklists" Tag="Checklists" Icon="Accept" />
+            <NavigationViewItem Content="Wellbeing" Tag="Wellbeing" Icon="Like" />
+        </NavigationView.MenuItems>
+        <Frame x:Name="ContentFrame" Padding="24" />
+    </NavigationView>
+</Window>

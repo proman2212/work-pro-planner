@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Planner.App/Planner.App.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/Planner.Core/Planner.Core.csproj" />
+    <Project Path="src/Planner.Data/Planner.Data.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Planner.Tests/Planner.Tests.csproj" />
+  </Folder>
+</Solution>

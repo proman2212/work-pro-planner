@@ -1,0 +1,32 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Run tests
+        run: dotnet test tests/Planner.Tests/Planner.Tests.csproj -c Release
+
+      - name: Publish app (x64)
+        run: >
+          dotnet publish src/Planner.App/Planner.App.csproj
+          -c Release -r win-x64 -p:Platform=x64 --self-contained true
+          -o publish/WorkProPlanner-win-x64
+
+      - name: Upload app
+        uses: actions/upload-artifact@v4
+        with:
+          name: WorkProPlanner-win-x64
+          path: publish/WorkProPlanner-win-x64
