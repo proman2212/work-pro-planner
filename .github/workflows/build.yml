@@ -30,3 +30,27 @@ jobs:
         with:
           name: WorkProPlanner-win-x64
           path: publish/WorkProPlanner-win-x64
+
+  store-package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - name: Build MSIX for the Microsoft Store
+        run: >
+          msbuild src/Planner.App/Planner.App.csproj /restore
+          /p:Configuration=Release /p:Platform=x64 /p:RuntimeIdentifier=win-x64
+          /p:Packaged=true /p:AppxPackageDir=${{ github.workspace }}\store\
+
+      - name: Upload Store package
+        uses: actions/upload-artifact@v4
+        with:
+          name: WorkProPlanner-store-msix
+          path: store/**/*.msixupload
+          if-no-files-found: error
